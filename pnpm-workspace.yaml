@@ -2,3 +2,9 @@
 # esbuild, which Storybook builds with, only verifies that its platform binary is in place.
 allowBuilds:
   esbuild: true
+
+# @storybook/react-vite brings @joshwooding/vite-plugin-react-docgen-typescript 0.7, which asks
+# for glob 13, and every release of glob 13 has a published advisory: the fix starts at 14.0.6.
+# Remove this when Storybook brings a release of that plugin that no longer asks for glob 13.
+overrides:
+  glob: ^14.0.6

@@ -3,6 +3,16 @@
 allowBuilds:
   esbuild: true
 
+# No version younger than 7 days (in minutes) is resolved, transitive ones included, the same
+# wait as Dependabot's cooldown. Strict, because the default falls back to the young version
+# and writes it into minimumReleaseAgeExclude on its own.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+# The author publishes the @yamat47 packages, so their releases are not held back
+# (none is a dependency here today).
+minimumReleaseAgeExclude:
+  - "@yamat47/*"
+
 # @storybook/react-vite brings @joshwooding/vite-plugin-react-docgen-typescript 0.7, which asks
 # for glob 13, and every release of glob 13 has a published advisory: the fix starts at 14.0.6.
 # Remove this when Storybook brings a release of that plugin that no longer asks for glob 13.

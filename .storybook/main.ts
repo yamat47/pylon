@@ -2,8 +2,8 @@ import type { StorybookConfig } from "@storybook/react-vite";
 
 // Nothing imports react-docgen, but the props tables of the Docs pages depend on it: Storybook
 // reads props with the TypeScript compiler API, which TypeScript 7 does not have, and falls back
-// to react-docgen only when it is installed. Storybook 12 drops that fallback; by then the props
-// need TypeScript 6 installed as `typescript` beside 7, or a Storybook that reads TypeScript 7.1.
+// to react-docgen only when it is installed. Storybook 12 drops that fallback. Storybook 11 already
+// reads TypeScript 7.1, so raising `typescript` to a stable 7.1 ends the need for react-docgen.
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],

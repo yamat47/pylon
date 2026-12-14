@@ -55,7 +55,7 @@
     "react": "^19.3.1",
     "react-docgen": "^8.0.4",
     "react-dom": "^19.3.1",
-    "storybook": "^11.0.2",
+    "storybook": "^11.0.3",
     "typescript": "~7.0.2",
     "vite": "^8.4.1"
   },

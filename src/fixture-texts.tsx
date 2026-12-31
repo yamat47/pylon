@@ -71,6 +71,7 @@ export const postBody = (
 
 // What stands in for an embedded tweet, which the other site's script draws in a frame: a rounded
 // block on a page that says nothing of its color scheme. The colors are that site's, not tokens.
+// The box around the frame has the class and the margins that script writes on it.
 const embed =
   '<body style="margin:0"><p style="margin:0;padding:16px;border-radius:16px;background:#15202b;color:#f7f9f9;font:15px/1.4 sans-serif">みんなは、どんな刹那を生きてるの...？（唐突）</p></body>';
 
@@ -123,7 +124,18 @@ export const otherBlocks = (
     <pre>
       <code>make check</code>
     </pre>
-    <iframe title="埋め込まれたツイート" srcDoc={embed} width="100%" height="53" frameBorder="0" />
+    <LinkCard {...linkedPage} image={picture} />
+    <h2>「自律・権限・信頼」という話には共感しかなかった</h2>
+    <div className="twitter-tweet" style={{ display: "flex", marginTop: 10, marginBottom: 10 }}>
+      <iframe
+        title="埋め込まれたツイート"
+        srcDoc={embed}
+        width="100%"
+        height="53"
+        frameBorder="0"
+      />
+    </div>
+    <p>まとめると、こんな感じです：</p>
   </>
 );
 

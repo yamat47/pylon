@@ -525,10 +525,24 @@ a:hover {
   margin-block-start: var(--space-2);
 }
 
-/* A link card stands a little further from the text around it than a paragraph does. */
+/*
+ * A link card stands a little further from the text around it than a paragraph does. A heading
+ * after it keeps its own distance, which is no smaller.
+ */
 .py-prose > * + .py-link-card,
-.py-prose > .py-link-card + * {
+.py-prose > .py-link-card + :not(h2, h3, h4) {
   margin-block-start: var(--space-8);
+}
+
+/*
+ * An embedded tweet is a framed block as a link card is, and stands as far from what is above it.
+ * X's script replaces the quote it is embedded as with a box of the same class, and writes a
+ * smaller margin on the box's style attribute. What follows a tweet needs no rule: that margin
+ * collapses into the block's own.
+ */
+.py-prose > * + .twitter-tweet {
+  /* biome-ignore lint/complexity/noImportantStyles: nothing else overrides a style attribute */
+  margin-block-start: var(--space-8) !important;
 }
 
 /*
